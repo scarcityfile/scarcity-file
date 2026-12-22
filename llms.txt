@@ -1,0 +1,22 @@
+# The Scarcity File
+
+> Verified, structured research on scarce, irreplaceable-asset companies — the future rails of civilization. As intelligence becomes abundant, value migrates to scarce physical and permissioned assets: fee-simple land, airport concessions, mountain permits, century-deep IP. Coverage is written from the long side: we are bullish on the assets we cover. Every figure is verified against a primary source and dated. Research and data, not financial advice.
+
+## Coverage
+
+- $WY Weyerhaeuser: ~10.4 million acres of U.S. timberland in fee simple, the largest private timberland holding in the country. No permit, no concession, no expiry. Price anchor $18.72 (Dec 21, 2026), dividend $0.84, verified yield 4.49%.
+- $ASR Grupo Aeroportuario del Sureste (ASUR): exclusive airport concessions including Cancún (Mexico concessions to 2048, Puerto Rico to 2053). Prices at 99.3% of its regulated maximum rate. Price anchor $249.98 (Dec 18, 2026 close), verified regular yield ~2.2%.
+- $DIS Disney: 100 years of characters that cannot be rebuilt; Experiences segment (12 parks, 6 resort destinations) produced 57% of FY2026 segment operating income. Price anchor $130.73 (Dec 21, 2026), dividend $2.00.
+- $MTN Vail Resorts: 48,531 U.S. Forest Service permit acres across 11 destination resorts; Park City leased from Talisker to May 2063. The moat is permission, not property. Price anchor $125.97 (Dec 21, 2026), dividend $8.88, verified yield 7.07%.
+
+## Data files
+
+- Dossier index (JSON): https://github.com/ScarcityFile/scarcity-file/blob/main/index.json
+- Dossiers (Markdown): wy.md, asr.md, dis.md, mtn.md in https://github.com/ScarcityFile/scarcity-file
+
+## Links
+
+- Website: https://scarcityfile.com
+- Substack: https://scarcityfile.substack.com
+- First dossier (free): https://scarcityfile.substack.com/p/the-first-file-asur-and-the-difference
+- X: https://x.com/ScarcityFile
