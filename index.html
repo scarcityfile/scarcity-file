@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Scarcity File — Research on assets that can't be rebuilt</title>
+<meta name="description" content="Verified, structured research on scarce, irreplaceable-asset companies — the future rails of civilization. Fee-simple land, airport concessions, mountain permits, century-deep IP. Research and data, not financial advice.">
+<link rel="icon" type="image/png" href="assets/avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F5F0E6;
+    --cream-2:#EFE8D8;
+    --ink:#111111;
+    --taupe:#B9AF9C;
+    --taupe-dark:#8A7F68;
+    --card:#FBF8F1;
+    --line:#D9D0BC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Syne',sans-serif;font-weight:800;line-height:1.12;letter-spacing:-0.01em}
+  a{color:var(--ink)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* Header */
+  header{
+    border-bottom:1px solid var(--line);
+    background:var(--cream);
+    position:sticky;top:0;z-index:10;
+  }
+  .header-in{display:flex;align-items:center;gap:16px;padding:14px 0}
+  .header-in img{width:52px;height:52px;border-radius:50%}
+  .brand-name{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;letter-spacing:0.02em}
+  .brand-sub{font-size:12.5px;color:var(--taupe-dark);letter-spacing:0.08em;text-transform:uppercase}
+  nav{margin-left:auto;display:flex;gap:26px;align-items:center}
+  nav a{text-decoration:none;font-size:14.5px;font-weight:500}
+  nav a:hover{text-decoration:underline}
+  .btn{
+    display:inline-block;background:var(--ink);color:var(--cream);
+    font-weight:600;font-size:15px;text-decoration:none;
+    padding:12px 22px;border:2px solid var(--ink);border-radius:4px;
+    cursor:pointer;text-align:center;
+  }
+  .btn:hover{background:transparent;color:var(--ink)}
+  .btn.light{background:transparent;color:var(--ink)}
+  .btn.light:hover{background:var(--ink);color:var(--cream)}
+  .btn.small{padding:8px 16px;font-size:14px}
+  @media (max-width:760px){ nav a.navlink{display:none} }
+
+  /* Hero */
+  .hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+  .hero .kicker{
+    font-size:13px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--taupe-dark);margin-bottom:20px;
+  }
+  .hero h1{font-size:clamp(38px,6vw,62px);max-width:820px}
+  .hero p.lede{font-size:20px;max-width:680px;margin-top:22px}
+  .hero p.frame{max-width:680px;margin-top:16px;color:#333}
+  .capture{margin-top:34px;max-width:560px}
+  .capture form{display:flex;gap:10px;flex-wrap:wrap}
+  .capture input[type=email]{
+    flex:1;min-width:240px;padding:13px 16px;font-size:16px;font-family:inherit;
+    border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);
+  }
+  .capture .note{font-size:13.5px;color:var(--taupe-dark);margin-top:10px}
+
+  /* Sections */
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  section h2{font-size:clamp(28px,4vw,38px);margin-bottom:14px}
+  section .intro{max-width:700px;margin-bottom:36px;color:#2b2b2b}
+
+  /* Tenure clock */
+  .clock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .clock-card{
+    background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;
+  }
+  .clock-card .asset{font-family:'Syne',sans-serif;font-weight:800;font-size:18px}
+  .clock-card .form{font-size:13px;color:var(--taupe-dark);margin:2px 0 12px}
+  .clock-card .count{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
+  .clock-card .count small{display:block;font-size:12.5px;font-weight:500;color:var(--taupe-dark);letter-spacing:0.06em;text-transform:uppercase;margin-top:4px}
+  .clock-card .expiry{font-size:13.5px;margin-top:10px;color:#333}
+  .clock-card.perpetual{border-color:var(--ink);border-width:2px}
+  .clock-card.perpetual .count{font-family:'Syne',sans-serif;font-size:24px}
+
+  /* Index table */
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
+  th,td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--taupe-dark);font-weight:600}
+  tr:last-child td{border-bottom:none}
+  td.ticker{font-family:'Syne',sans-serif;font-weight:800;font-size:19px;white-space:nowrap}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .table-note{font-size:13.5px;color:var(--taupe-dark);margin-top:12px}
+
+  /* Files */
+  .files-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .file-card{
+    background:var(--card);border:1px solid var(--line);border-radius:6px;
+    padding:26px;display:flex;flex-direction:column;
+  }
+  .file-card .tick{font-family:'Syne',sans-serif;font-weight:800;font-size:30px}
+  .file-card .co{font-weight:600;color:#333;margin-left:8px}
+  .file-card p{margin-top:14px;font-size:15.5px}
+  .file-card .tenure{margin-top:14px;font-size:13.5px;color:var(--taupe-dark)}
+  .file-card .btn{margin-top:auto;padding-top:12px;padding-bottom:12px}
+  .file-card .spacer{height:20px}
+
+  /* Agents */
+  .agents-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:28px}
+  .agent-link{
+    display:block;background:var(--card);border:1px solid var(--line);border-radius:6px;
+    padding:18px 20px;text-decoration:none;
+  }
+  .agent-link:hover{border-color:var(--ink)}
+  .agent-link .t{font-weight:700}
+  .agent-link .d{font-size:14px;color:#333;margin-top:4px}
+  pre.json{
+    background:var(--ink);color:var(--cream);border-radius:6px;padding:20px;
+    font-size:12.5px;line-height:1.55;overflow-x:auto;white-space:pre;
+  }
+  .agents-note{font-size:14.5px;color:#333;max-width:720px;margin-top:20px}
+
+  /* Footer */
+  footer{padding:56px 0 44px}
+  .footer-grid{display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start}
+  .footer-grid img{width:84px;height:84px;border-radius:50%}
+  .footer-grid .capture{margin-top:0}
+  .disclaimer{
+    margin-top:40px;padding-top:20px;border-top:1px solid var(--line);
+    font-size:13.5px;color:var(--taupe-dark);max-width:760px;
+  }
+  .footer-links{margin-top:16px;font-size:14px;display:flex;gap:22px;flex-wrap:wrap}
+  .footer-links a{text-decoration:none}
+  .footer-links a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <img src="assets/logo-badge.png" alt="The Scarcity File badge">
+    <div>
+      <div class="brand-name">THE SCARCITY FILE</div>
+      <div class="brand-sub">Assets that can't be rebuilt</div>
+    </div>
+    <nav>
+      <a class="navlink" href="#tenure-clock">Tenure Clock</a>
+      <a class="navlink" href="#scarcity-index">Scarcity Index</a>
+      <a class="navlink" href="#the-files">The Files</a>
+      <a class="navlink" href="#for-agents">For Agents</a>
+      <a class="btn small" href="https://scarcityfile.substack.com/subscribe">Subscribe</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">Verified research · Est. December 2026</div>
+    <h1>Own what can't be rebuilt.</h1>
+    <p class="lede">The Scarcity File is structured research on companies whose core asset cannot be recreated: fee-simple land, airport concessions, mountain permits, and a century of characters.</p>
+    <p class="frame">As intelligence becomes abundant and cheap, anything reproducible by intelligence alone loses its scarcity value. What stays scarce is physical and permissioned — land, concessions, permits, destinations. The future rails of civilization. We cover the companies that own those rails, from the long side, with every figure verified against a primary source and dated.</p>
+    <div class="capture">
+      <form action="https://scarcityfile.substack.com/subscribe" method="get">
+        <input type="email" name="email" required placeholder="Your email address" aria-label="Email address">
+        <button class="btn" type="submit">Get the files</button>
+      </form>
+      <div class="note">Free to subscribe. The full dossiers go to subscribers on Substack — the ASR file is free to read now.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TENURE CLOCK -->
+<section id="tenure-clock">
+  <div class="wrap">
+    <h2>The Tenure Clock</h2>
+    <p class="intro">Scarcity has a term. Every permit, lease and concession in the coverage universe runs against a date — except one. These are the countdowns that matter, ticking live.</p>
+    <div class="clock-grid" id="clockGrid"></div>
+  </div>
+</section>
+
+<!-- SCARCITY INDEX -->
+<section id="scarcity-index">
+  <div class="wrap">
+    <h2>The Scarcity Index</h2>
+    <p class="intro">Four names at launch. Each holds its scarcity in a different legal form — outright ownership, sovereign concession, owned IP, and federal permission. We are bullish on the assets we cover; the figures below are the verified ones.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Ticker</th>
+            <th>Company</th>
+            <th>The asset</th>
+            <th>Tenure form</th>
+            <th>Price</th>
+            <th>Verified yield</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="ticker">WY</td>
+            <td>Weyerhaeuser Company</td>
+            <td>~10.4M acres of U.S. timberland owned in fee simple, plus ~14M acres under long-term licenses in Canada</td>
+            <td>Fee-simple land ownership — perpetual, no counterparty</td>
+            <td class="num">$18.72<br><small>Dec 21, 2026</small></td>
+            <td class="num">4.49%</td>
+          </tr>
+          <tr>
+            <td class="ticker">ASR</td>
+            <td>Grupo Aeroportuario del Sureste (ASUR)</td>
+            <td>Airport operating concessions — 9 airports in southeast Mexico (Cancún core), plus Puerto Rico, Colombia and Brazil portfolios</td>
+            <td>Government concession — exclusive, Mexico expires 2048; extension is a political grant, not a right</td>
+            <td class="num">$249.98<br><small>Dec 18, 2026</small></td>
+            <td class="num">~2.2%</td>
+          </tr>
+          <tr>
+            <td class="ticker">DIS</td>
+            <td>The Walt Disney Company</td>
+            <td>Entertainment IP library (Disney/Pixar/Marvel/Star Wars/ESPN) plus 12 theme parks, 6 resort destinations and an 8-ship cruise line</td>
+            <td>Intellectual property and franchise scarcity, monetized through owned physical destinations</td>
+            <td class="num">$130.73<br><small>Dec 21, 2026</small></td>
+            <td class="num">1.53%</td>
+          </tr>
+          <tr>
+            <td class="ticker">MTN</td>
+            <td>Vail Resorts, Inc.</td>
+            <td>42 operated resorts; destination terrain held under Forest Service permits (48,531 acres at 11 resorts) and long-term leases (~25,200 acres)</td>
+            <td>Government permits and long-term leases — permits expire 2029–2058; Park City lease to May 2063 plus renewal options</td>
+            <td class="num">$125.97<br><small>Dec 21, 2026</small></td>
+            <td class="num">7.07%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Prices and yields as of December 2026, as dated. Yields are the verified regular dividend run-rates from each dossier — see the files for sources and method.</p>
+  </div>
+</section>
+
+<!-- THE FILES -->
+<section id="the-files">
+  <div class="wrap">
+    <h2>The Files</h2>
+    <p class="intro">Four names at launch. Each dossier answers three questions: what is the asset, why can't it be replicated, and what toll does it charge?</p>
+    <div class="files-grid">
+
+      <div class="file-card">
+        <div><span class="tick">WY</span><span class="co">Weyerhaeuser</span></div>
+        <p>The purest scarcity on the board: ~10.4 million acres of U.S. timberland held in fee simple — the largest private timberland holding in the country, assembled over 125 years. No permit to renew, no concession to renegotiate, no counterparty who can re-price it. The asset simply does not expire, and it re-plants itself.</p>
+        <div class="tenure">Tenure: Fee simple — perpetual, no expiry · Verified yield 4.49%</div>
+        <div class="spacer"></div>
+        <a class="btn light" href="https://scarcityfile.substack.com/subscribe">Sign up free to read the WY file</a>
+      </div>
+
+      <div class="file-card">
+        <div><span class="tick">ASR</span><span class="co">Grupo Aeroportuario del Sureste (ASUR)</span></div>
+        <p>A toll booth on an entire region's air travel. ASUR holds the exclusive concessions for nine airports in southeast Mexico — Cancún above all — and no competing airport can be licensed in its catchments for the life of the concession. Every traveler through Cancún and San Juan pays the toll.</p>
+        <div class="tenure">Tenure: Concessions — Mexico to 2048, Puerto Rico to 2053 · Verified yield ~2.2%</div>
+        <div class="spacer"></div>
+        <a class="btn" href="https://scarcityfile.substack.com/p/the-first-file-asur-and-the-difference">Read the full ASR dossier — free</a>
+      </div>
+
+      <div class="file-card">
+        <div><span class="tick">DIS</span><span class="co">The Walt Disney Company</span></div>
+        <p>Scarcity of imagination, compounded for a hundred years. A rival can build a theme park; it cannot build a century of characters three generations grew up on. Owned park land anchored by an IP library that would take generations to rebuild — and the Experiences segment turns it into 57% of FY2026 segment operating income.</p>
+        <div class="tenure">Tenure: Owned land and owned IP — no concession expiry · Verified yield 1.53%</div>
+        <div class="spacer"></div>
+        <a class="btn light" href="https://scarcityfile.substack.com/subscribe">Sign up free to read the DIS file</a>
+      </div>
+
+      <div class="file-card">
+        <div><span class="tick">MTN</span><span class="co">Vail Resorts</span></div>
+        <p>The lifts are replaceable; the permission to run them on that terrain is not. Vail operates 42 resorts on 48,531 acres of Forest Service permits and long-term leases — and no new destination ski resort can effectively be created in North America. Every permit on the Tenure Clock above is a countdown on someone else's land, and the moat is the permission itself.</p>
+        <div class="tenure">Tenure: Federal permits and leases — expiries from Dec 31, 2029 to Feb 2077 · Verified yield 7.07%</div>
+        <div class="spacer"></div>
+        <a class="btn light" href="https://scarcityfile.substack.com/subscribe">Sign up free to read the MTN file</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOR AGENTS -->
+<section id="for-agents">
+  <div class="wrap">
+    <h2>For Agents</h2>
+    <p class="intro">The Scarcity File is published for machines as well as people. The full coverage — dossiers, data index, and an llms.txt — lives in the open repository, in formats an agent can ingest directly.</p>
+    <div class="agents-grid">
+      <a class="agent-link" href="https://github.com/scarcityfile/scarcity-file/blob/main/llms.txt">
+        <div class="t">llms.txt</div>
+        <div class="d">The coverage summary in llms.txt format — also served at <strong>/llms.txt</strong> on this site.</div>
+      </a>
+      <a class="agent-link" href="https://github.com/scarcityfile/scarcity-file/blob/main/index.json">
+        <div class="t">index.json</div>
+        <div class="d">The dossier index as structured JSON — also served at <strong>/index.json</strong> on this site.</div>
+      </a>
+      <a class="agent-link" href="https://github.com/scarcityfile/scarcity-file">
+        <div class="t">The repository</div>
+        <div class="d">github.com/scarcityfile/scarcity-file — README, index, and all four dossiers in Markdown.</div>
+      </a>
+      <a class="agent-link" href="https://github.com/scarcityfile/scarcity-file/blob/main/wy.md">
+        <div class="t">wy.md</div>
+        <div class="d">Weyerhaeuser dossier — fee-simple timberland, the perpetual file.</div>
+      </a>
+      <a class="agent-link" href="https://github.com/scarcityfile/scarcity-file/blob/main/asr.md">
+        <div class="t">asr.md</div>
+        <div class="d">ASUR dossier — airport concessions to 2048, Puerto Rico to 2053.</div>
+      </a>
+      <a class="agent-link" href="https://github.com/scarcityfile/scarcity-file/blob/main/dis.md">
+        <div class="t">dis.md</div>
+        <div class="d">Disney dossier — the IP vault and the destinations that monetize it.</div>
+      </a>
+      <a class="agent-link" href="https://github.com/scarcityfile/scarcity-file/blob/main/mtn.md">
+        <div class="t">mtn.md</div>
+        <div class="d">Vail Resorts dossier — the full permit and lease tenure inventory.</div>
+      </a>
+    </div>
+    <pre class="json">[
+  {
+    "ticker": "WY",
+    "company": "Weyerhaeuser Company",
+    "asset_type": "Timberland — ~10.4M acres of U.S. timberland owned in fee simple, plus ~14M acres under long-term licenses in Canada",
+    "scarcity_type": "fee-simple land ownership (perpetual, no counterparty)",
+    "price": 18.72,
+    "price_as_of": "2026-12-21",
+    "dividend_yield_pct": 4.49,
+    "dossier_file": "wy.md"
+  },
+  {
+    "ticker": "ASR",
+    "company": "Grupo Aeroportuario del Sureste (ASUR)",
+    "asset_type": "Airport operating concessions — 9 airports in southeast Mexico (Cancún core), plus Puerto Rico, Colombia and Brazil portfolios",
+    "scarcity_type": "government concession (exclusive, expires 2048; extension is a political grant, not a right)",
+    "price": 249.98,
+    "price_as_of": "2026-12-18",
+    "dividend_yield_pct": 2.2,
+    "dossier_file": "asr.md"
+  },
+  {
+    "ticker": "DIS",
+    "company": "The Walt Disney Company",
+    "asset_type": "Entertainment IP library (Disney/Pixar/Marvel/Star Wars/ESPN) plus 12 theme parks, 6 resort destinations and an 8-ship cruise line",
+    "scarcity_type": "intellectual property and franchise scarcity, monetized through owned physical destinations",
+    "price": 130.73,
+    "price_as_of": "2026-12-21",
+    "dividend_yield_pct": 1.53,
+    "dossier_file": "dis.md"
+  },
+  {
+    "ticker": "MTN",
+    "company": "Vail Resorts, Inc.",
+    "asset_type": "Mountain resorts — 42 operated resorts; destination terrain held under Forest Service permits (48,531 acres at 11 resorts) and long-term leases (~25,200 acres), fee-simple ownership largely limited to regional hills and base areas",
+    "scarcity_type": "government permits and long-term leases (permission scarcity; permits expire 2029–2058, Park City lease to May 2063 plus renewal options)",
+    "price": 125.97,
+    "price_as_of": "2026-12-21",
+    "dividend_yield_pct": 7.07,
+    "dossier_file": "mtn.md"
+  }
+]</pre>
+    <p class="agents-note">This site also serves the machine-readable files at its root: <a href="/llms.txt">/llms.txt</a> and <a href="/index.json">/index.json</a>. Canonical copies live in the repository above. Figures are dated December 2026; verify against the dossiers before acting.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <img src="assets/logo-badge.png" alt="The Scarcity File badge">
+      <div class="capture">
+        <div class="display" style="font-size:22px;margin-bottom:10px">Get the files.</div>
+        <form action="https://scarcityfile.substack.com/subscribe" method="get">
+          <input type="email" name="email" required placeholder="Your email address" aria-label="Email address">
+          <button class="btn" type="submit">Subscribe free</button>
+        </form>
+        <div class="note">Dossiers and updates, delivered through Substack. Unsubscribe anytime.</div>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="https://scarcityfile.substack.com">Substack</a>
+      <a href="https://x.com/ScarcityFile">X — @ScarcityFile</a>
+      <a href="https://github.com/scarcityfile/scarcity-file">GitHub</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/index.json">index.json</a>
+    </div>
+    <p class="disclaimer">The Scarcity File is research and data, not financial advice. Nothing here is a recommendation to buy or sell any security. Figures are verified against primary sources and dated in each dossier; verify independently before acting. © 2026 The Scarcity File.</p>
+  </div>
+</footer>
+
+<script>
+  // Tenure Clock — live countdowns to the expiry dates in the dossiers.
+  var clocks = [
+    { name: "Breckenridge", form: "MTN · Forest Service permit — 5,702 acres", target: "2029-12-31T23:59:59", label: "Permit expires Dec 31, 2029" },
+    { name: "Vail Mountain", form: "MTN · Forest Service permit — 12,353 acres", target: "2031-12-01T23:59:59", label: "Permit expires Dec 1, 2031" },
+    { name: "Keystone", form: "MTN · Forest Service permit — 8,376 acres", target: "2032-12-31T23:59:59", label: "Permit expires 2032" },
+    { name: "Beaver Creek", form: "MTN · Forest Service permit — 3,801 acres", target: "2039-12-31T23:59:59", label: "Permit expires 2039" },
+    { name: "Heavenly", form: "MTN · Forest Service permit — 7,050 acres", target: "2042-12-31T23:59:59", label: "Permit expires 2042" },
+    { name: "ASR — Mexico", form: "ASUR · Sovereign concession — 9 airports", target: "2048-11-01T00:00:00", label: "Concessions expire 2048" },
+    { name: "ASR — Puerto Rico", form: "ASUR · San Juan concession", target: "2053-12-31T23:59:59", label: "Concession to 2053" },
+    { name: "Park City", form: "MTN · Talisker lease — 8,900 acres", target: "2063-05-31T23:59:59", label: "Lease runs to May 2063, plus renewal options" },
+    { name: "Whistler Blackcomb", form: "MTN · BC Crown land Master Development Agreements", target: "2077-02-28T23:59:59", label: "Agreements to Feb 2077, replaceable for 60 more years" },
+    { name: "WY — Timberland", form: "Weyerhaeuser · Fee simple — ~10.4M acres", target: null, label: "Owned outright. No expiry, no counterparty." }
+  ];
+
+  var grid = document.getElementById('clockGrid');
+  clocks.forEach(function(c, i){
+    var card = document.createElement('div');
+    card.className = 'clock-card' + (c.target ? '' : ' perpetual');
+    var countHtml = c.target
+      ? '<div class="count" id="clock-' + i + '">—<small>days remaining</small></div>'
+      : '<div class="count">Perpetual</div>';
+    card.innerHTML =
+      '<div class="asset">' + c.name + '</div>' +
+      '<div class="form">' + c.form + '</div>' +
+      countHtml +
+      '<div class="expiry">' + c.label + '</div>';
+    grid.appendChild(card);
+  });
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function tick(){
+    var now = new Date();
+    clocks.forEach(function(c, i){
+      if (!c.target) return;
+      var el = document.getElementById('clock-' + i);
+      var diff = new Date(c.target) - now;
+      if (diff <= 0) { el.innerHTML = 'Expired<small>term ended</small>'; return; }
+      var days = Math.floor(diff / 86400000);
+      var hrs  = Math.floor(diff % 86400000 / 3600000);
+      var min  = Math.floor(diff % 3600000 / 60000);
+      var sec  = Math.floor(diff % 60000 / 1000);
+      el.innerHTML = days.toLocaleString('en-US') + ' days, ' + pad(hrs) + ':' + pad(min) + ':' + pad(sec) + '<small>remaining on the term</small>';
+    });
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+
+</body>
+</html>
