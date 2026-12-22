@@ -16,6 +16,10 @@ Structured, verified research on companies whose core asset cannot be rebuilt. A
 Full per-company dossiers: [wy.md](wy.md) · [asr.md](asr.md) · [dis.md](dis.md) · [mtn.md](mtn.md)
 Machine-readable index: [index.json](index.json) · Agent summary: [llms.txt](llms.txt)
 
+## Lineage
+
+The Mona Lisa asset framing — an asset that cannot be recreated at any price — is Leo's, from the SALP letter. We learned it there, and we say so. This file is the idea run in the open, with the figures attached.
+
 ## Read the research
 
 - Website: https://scarcityfile.com — the Tenure Clock, the Scarcity Index, email alerts
