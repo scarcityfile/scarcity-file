@@ -143,7 +143,9 @@
   tr:last-child td{border-bottom:none}
   td.ticker{font-family:'Syne',sans-serif;font-weight:800;font-size:19px;white-space:nowrap}
   td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-  .fx-note select { font: inherit; background: transparent; border: 1px solid #B9AF9C; border-radius: 4px; padding: 2px 6px; color: inherit; }
+  @keyframes waitDrift { 0% { transform: translateX(0); } 50% { transform: translateX(10px); } 100% { transform: translateX(0); } }
+    .wait-window { animation: waitDrift 8s ease-in-out infinite; }
+    .fx-note select { font: inherit; background: transparent; border: 1px solid #B9AF9C; border-radius: 4px; padding: 2px 6px; color: inherit; }
     .fx-rate { opacity: .75; font-size: .9em; margin-left: 8px; }
     .table-note{font-size:13.5px;color:var(--taupe-dark);margin-top:12px}
 
@@ -226,23 +228,31 @@
 </div>
 
 <!-- TENURE CLOCK -->
-<!-- THE LONG WAIT -->
+<!-- THE MANIFEST -->
 <section id="the-wait">
   <div class="wrap">
-    <svg viewBox="0 0 1000 320" role="img" aria-label="A line chart of capability rising slowly, then steeply into the singularity, then continuing flat through the long wait" style="width:100%;height:auto;display:block">
-      <line x1="40" y1="250" x2="965" y2="250" stroke="#111111" stroke-width="1.5"/>
-      <path d="M40,242 C 260,238 420,226 520,196 C 590,174 622,120 636,44" fill="none" stroke="#111111" stroke-width="2.5"/>
-      <line x1="636" y1="250" x2="636" y2="70" stroke="#B9AF9C" stroke-width="1.5" stroke-dasharray="4 5"/>
-      <path d="M636,44 L 952,44" fill="none" stroke="#111111" stroke-width="2.5"/>
-      <path d="M952,44 l -12,-5 v 10 z" fill="#111111"/>
-      <circle cx="636" cy="44" r="5" fill="#111111"/>
-      <text x="624" y="26" text-anchor="end" font-family="Syne, sans-serif" font-weight="700" font-size="19" letter-spacing="3" fill="#111111">THE SINGULARITY</text>
-      <text x="812" y="26" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="19" letter-spacing="3" fill="#111111">THE LONG WAIT</text>
-      <text x="800" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#111111" opacity="0.7">everything to the right of the line is what this file is for</text>
-      <text x="40" y="272" font-family="Inter, sans-serif" font-size="13" fill="#111111" opacity="0.7">now</text>
-      <text x="636" y="272" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#111111" opacity="0.7">dated by no one</text>
-      <text x="960" y="272" text-anchor="end" font-family="Inter, sans-serif" font-size="13" fill="#111111" opacity="0.7">the next cycle</text>
+    <h2>The Manifest</h2>
+    <p class="intro">The singularity started in 2026. We are in year one, and full acceleration lands inside five years. After that comes the long wait, and the only question that matters is what you loaded before it started. Each bar below is a tenure in the coverage, drawn to scale against the wait.</p>
+    <svg viewBox="0 0 1000 340" role="img" aria-label="A countdown bar from 2026 to full acceleration by 2031, followed by the long wait, with each covered asset's tenure drawn to scale beneath it" style="width:100%;height:auto;display:block">
+      <rect x="40" y="34" width="925" height="22" fill="none" stroke="#111111" stroke-width="2"/>
+      <rect x="40" y="34" width="330" height="22" fill="#111111"/>
+      <g class="wait-window"><rect x="330" y="20" width="52" height="50" fill="#B9AF9C" opacity="0.6"/></g>
+      <text x="356" y="12" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="13" letter-spacing="1.5" fill="#111111">FULL ACCELERATION</text>
+      <text x="700" y="12" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="16" letter-spacing="2" fill="#111111">THE LONG WAIT</text>
+      <text x="40" y="76" font-family="Inter, sans-serif" font-size="12" fill="#111111" opacity="0.7">2026, year one, you are here</text>
+      <text x="356" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#111111" opacity="0.7">by 2031 at the latest</text>
+      <text x="960" y="76" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#111111" opacity="0.7">the scale gives up long before the wait does</text>
+      <line x1="382" y1="84" x2="382" y2="306" stroke="#B9AF9C" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <g font-family="Inter, sans-serif" font-size="13" fill="#111111">
+        <text x="40" y="118" font-weight="700">WY, land</text><rect x="150" y="106" width="815" height="12" fill="#111111"/><text x="958" y="118" text-anchor="end" fill="#F5F0E6" font-size="11">no expiry, covers all of it</text>
+        <text x="40" y="150" font-weight="700">DIS, IP</text><rect x="150" y="138" width="815" height="12" fill="#111111" opacity="0.85"/><text x="958" y="150" text-anchor="end" fill="#F5F0E6" font-size="11">held while believed</text>
+        <text x="40" y="182" font-weight="700">SPCX, rails</text><rect x="150" y="170" width="720" height="12" fill="#111111" opacity="0.7"/><text x="863" y="182" text-anchor="end" fill="#F5F0E6" font-size="11">defended by cadence</text>
+        <text x="40" y="214" font-weight="700">MTN, permits</text><rect x="150" y="202" width="60" height="12" fill="#111111" opacity="0.45"/><rect x="222" y="202" width="50" height="12" fill="#111111" opacity="0.45"/><rect x="284" y="202" width="80" height="12" fill="#111111" opacity="0.45"/><rect x="376" y="202" width="150" height="12" fill="#111111" opacity="0.45"/><text x="536" y="214" font-size="11">a ladder, first rung falls inside the fuse, last in 2077</text>
+        <text x="40" y="246" font-weight="700">ASR, concession</text><rect x="150" y="234" width="215" height="12" fill="#111111" opacity="0.55"/><text x="375" y="246" font-size="11">Mexico ends 2048, Puerto Rico 2053, deep inside the wait</text>
+      </g>
+      <text x="40" y="286" font-family="Inter, sans-serif" font-size="12" fill="#111111" opacity="0.7">read it top to bottom: the fuse is five years. the cargo has to last the rest</text>
     </svg>
+    <p class="table-note">The acceleration window drifts because nobody owns the date. Time since this file launched, and counting: <span data-since="2026-12-22T14:00:00-05:00" style="font-variant-numeric:tabular-nums;font-weight:600">counting</span></p>
   </div>
 </section>
 
@@ -581,6 +591,22 @@
       if (j['pax-gold'] && j['pax-gold'].usd) rates.XAU = 1 / j['pax-gold'].usd;
     })
     .catch(function(){});
+})();
+</script>
+<script>
+(function(){
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function tick(){
+    document.querySelectorAll('[data-since]').forEach(function(el){
+      var start = new Date(el.getAttribute('data-since')).getTime();
+      var s = Math.max(0, Math.floor((Date.now() - start) / 1000));
+      var d = Math.floor(s / 86400); s -= d * 86400;
+      var h = Math.floor(s / 3600); s -= h * 3600;
+      var m = Math.floor(s / 60); s -= m * 60;
+      el.textContent = d + 'd ' + pad(h) + ':' + pad(m) + ':' + pad(s);
+    });
+  }
+  tick(); setInterval(tick, 1000);
 })();
 </script>
 </body>
