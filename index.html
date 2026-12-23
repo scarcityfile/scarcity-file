@@ -226,6 +226,26 @@
 </div>
 
 <!-- TENURE CLOCK -->
+<!-- THE LONG WAIT -->
+<section id="the-wait">
+  <div class="wrap">
+    <svg viewBox="0 0 1000 320" role="img" aria-label="A line chart of capability rising slowly, then steeply into the singularity, then continuing flat through the long wait" style="width:100%;height:auto;display:block">
+      <line x1="40" y1="250" x2="965" y2="250" stroke="#111111" stroke-width="1.5"/>
+      <path d="M40,242 C 260,238 420,226 520,196 C 590,174 622,120 636,44" fill="none" stroke="#111111" stroke-width="2.5"/>
+      <line x1="636" y1="250" x2="636" y2="70" stroke="#B9AF9C" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <path d="M636,44 L 952,44" fill="none" stroke="#111111" stroke-width="2.5"/>
+      <path d="M952,44 l -12,-5 v 10 z" fill="#111111"/>
+      <circle cx="636" cy="44" r="5" fill="#111111"/>
+      <text x="624" y="26" text-anchor="end" font-family="Syne, sans-serif" font-weight="700" font-size="19" letter-spacing="3" fill="#111111">THE SINGULARITY</text>
+      <text x="812" y="26" text-anchor="middle" font-family="Syne, sans-serif" font-weight="700" font-size="19" letter-spacing="3" fill="#111111">THE LONG WAIT</text>
+      <text x="800" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#111111" opacity="0.7">everything to the right of the line is what this file is for</text>
+      <text x="40" y="272" font-family="Inter, sans-serif" font-size="13" fill="#111111" opacity="0.7">now</text>
+      <text x="636" y="272" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#111111" opacity="0.7">dated by no one</text>
+      <text x="960" y="272" text-anchor="end" font-family="Inter, sans-serif" font-size="13" fill="#111111" opacity="0.7">the next cycle</text>
+    </svg>
+  </div>
+</section>
+
 <section id="tenure-clock">
   <div class="wrap">
     <h2>The Tenure Clock</h2>
@@ -544,10 +564,15 @@
   }
   var sel = document.getElementById('fxSelect');
   if (sel) sel.addEventListener('change', function(){ apply(sel.value); });
-  fetch('https://api.frankfurter.app/latest?from=USD&to=EUR,GBP,JPY,MXN,CHF')
+  fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json')
     .then(function(r){ return r.json(); })
-    .then(function(j){ Object.keys(j.rates).forEach(function(k){ rates[k] = j.rates[k]; }); })
-    .catch(function(){});
+    .then(function(j){ ['eur','gbp','jpy','mxn','chf'].forEach(function(k){ if (j.usd && j.usd[k]) rates[k.toUpperCase()] = j.usd[k]; }); })
+    .catch(function(){
+      fetch('https://open.er-api.com/v6/latest/USD')
+        .then(function(r){ return r.json(); })
+        .then(function(j){ ['EUR','GBP','JPY','MXN','CHF'].forEach(function(k){ if (j.rates && j.rates[k]) rates[k] = j.rates[k]; }); })
+        .catch(function(){});
+    });
   fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,pax-gold&vs_currencies=usd')
     .then(function(r){ return r.json(); })
     .then(function(j){
