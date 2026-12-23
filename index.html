@@ -144,6 +144,17 @@
   td.ticker{font-family:'Syne',sans-serif;font-weight:800;font-size:19px;white-space:nowrap}
   td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
   @keyframes waitDrift { 0% { transform: translateX(0); } 50% { transform: translateX(10px); } 100% { transform: translateX(0); } }
+    .manifest-scroll { max-height: 212px; overflow-y: auto; padding-right: 8px; scrollbar-width: thin; scrollbar-color: #B9AF9C transparent; }
+    .manifest-scroll::-webkit-scrollbar { width: 6px; }
+    .manifest-scroll::-webkit-scrollbar-thumb { background: #B9AF9C; border-radius: 3px; }
+    .mrow { display: flex; align-items: center; gap: 12px; padding: 7px 6px; border-radius: 6px; transition: background .2s; cursor: default; }
+    .mrow:hover { background: rgba(185,175,156,.18); }
+    .mlabel { flex: 0 0 108px; font-weight: 700; font-size: 13px; }
+    .mtrack { position: relative; flex: 1; height: 12px; background: rgba(17,17,17,.06); border-radius: 2px; }
+    .mbar { position: absolute; top: 0; height: 12px; background: #111111; border-radius: 2px; transform-origin: left; animation: barGrow 1.2s ease-out both; }
+    .mnote { flex: 0 0 240px; font-size: 11.5px; opacity: .75; }
+    @keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @media (max-width: 640px) { .mnote { display: none; } .mlabel { flex-basis: 84px; } }
     .wait-window { animation: waitDrift 8s ease-in-out infinite; }
     .fx-note select { font: inherit; background: transparent; border: 1px solid #B9AF9C; border-radius: 4px; padding: 2px 6px; color: inherit; }
     .fx-rate { opacity: .75; font-size: .9em; margin-left: 8px; }
@@ -233,7 +244,7 @@
   <div class="wrap">
     <h2>The Manifest</h2>
     <p class="intro">The singularity started in 2026. We are in year one, and full acceleration lands inside five years. After that comes the long wait, and the only question that matters is what you loaded before it started. Each bar below is a tenure in the coverage, drawn to scale against the wait.</p>
-    <svg viewBox="0 0 1000 340" role="img" aria-label="A countdown bar from 2026 to full acceleration by 2031, followed by the long wait, with each covered asset's tenure drawn to scale beneath it" style="width:100%;height:auto;display:block">
+    <svg viewBox="0 0 1000 96" role="img" aria-label="A countdown bar from 2026 to full acceleration by 2031, followed by the long wait" style="width:100%;height:auto;display:block">
       <rect x="40" y="34" width="925" height="22" fill="none" stroke="#111111" stroke-width="2"/>
       <rect x="40" y="34" width="330" height="22" fill="#111111"/>
       <g class="wait-window"><rect x="330" y="20" width="52" height="50" fill="#B9AF9C" opacity="0.6"/></g>
@@ -243,15 +254,17 @@
       <text x="356" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#111111" opacity="0.7">by 2031 at the latest</text>
       <text x="960" y="76" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#111111" opacity="0.7">the scale gives up long before the wait does</text>
       <line x1="382" y1="84" x2="382" y2="306" stroke="#B9AF9C" stroke-width="1.5" stroke-dasharray="4 5"/>
-      <g font-family="Inter, sans-serif" font-size="13" fill="#111111">
-        <text x="40" y="118" font-weight="700">WY, land</text><rect x="150" y="106" width="815" height="12" fill="#111111"/><text x="958" y="118" text-anchor="end" fill="#F5F0E6" font-size="11">no expiry, covers all of it</text>
-        <text x="40" y="150" font-weight="700">DIS, IP</text><rect x="150" y="138" width="815" height="12" fill="#111111" opacity="0.85"/><text x="958" y="150" text-anchor="end" fill="#F5F0E6" font-size="11">held while believed</text>
-        <text x="40" y="182" font-weight="700">SPCX, rails</text><rect x="150" y="170" width="720" height="12" fill="#111111" opacity="0.7"/><text x="863" y="182" text-anchor="end" fill="#F5F0E6" font-size="11">defended by cadence</text>
-        <text x="40" y="214" font-weight="700">MTN, permits</text><rect x="150" y="202" width="60" height="12" fill="#111111" opacity="0.45"/><rect x="222" y="202" width="50" height="12" fill="#111111" opacity="0.45"/><rect x="284" y="202" width="80" height="12" fill="#111111" opacity="0.45"/><rect x="376" y="202" width="150" height="12" fill="#111111" opacity="0.45"/><text x="536" y="214" font-size="11">a ladder, first rung falls inside the fuse, last in 2077</text>
-        <text x="40" y="246" font-weight="700">ASR, concession</text><rect x="150" y="234" width="215" height="12" fill="#111111" opacity="0.55"/><text x="375" y="246" font-size="11">Mexico ends 2048, Puerto Rico 2053, deep inside the wait</text>
-      </g>
-      <text x="40" y="286" font-family="Inter, sans-serif" font-size="12" fill="#111111" opacity="0.7">read it top to bottom: the fuse is five years. the cargo has to last the rest</text>
     </svg>
+    <div class="manifest-scroll" id="manifestScroll">
+      <div class="mrow"><span class="mlabel">WY, land</span><span class="mtrack"><span class="mbar" style="left:0;width:100%"></span></span><span class="mnote">no expiry, covers all of it</span></div>
+      <div class="mrow"><span class="mlabel">DIS, IP</span><span class="mtrack"><span class="mbar" style="left:0;width:100%;opacity:.85"></span></span><span class="mnote">held while believed</span></div>
+      <div class="mrow"><span class="mlabel">SPCX, rails</span><span class="mtrack"><span class="mbar" style="left:0;width:100%;opacity:.7"></span></span><span class="mnote">no expiry, defended by cadence</span></div>
+      <div class="mrow"><span class="mlabel">MTN, permits</span><span class="mtrack"><span class="mbar" style="left:0;width:5.2%;opacity:.45"></span><span class="mbar" style="left:6.9%;width:15.5%;opacity:.45"></span><span class="mbar" style="left:24.1%;width:39.7%;opacity:.45"></span><span class="mbar" style="left:65.5%;width:22.4%;opacity:.45"></span></span><span class="mnote">a ladder, 2029 to 2077</span></div>
+      <div class="mrow"><span class="mlabel">ASR, concession</span><span class="mtrack"><span class="mbar" style="left:0;width:39%;opacity:.55"></span><span class="mbar" style="left:39%;width:7.6%;opacity:.3"></span></span><span class="mnote">Mexico ends 2048, Puerto Rico 2053</span></div>
+    </div>
+    <p class="table-note">The bars share one scale, one year the same step everywhere, and the chart runs out in 2084. Tenures with no expiry run off the edge on purpose. As coverage grows, the list scrolls, find your company and see how much of the wait it covers.</p>
+
+    <p class="intro">The long wait is simply the part after. The machines finish getting smarter, quickly, and then life goes on for a very long time. People still fly home for holidays. They still ski, still take their children to see the characters, still need things carried into orbit. Nothing about the wait is dramatic, and that is the problem it sets: whatever you own has to keep working, and keep collecting, through all of that ordinary time, in whatever money comes next. These are the things we think can.</p>
     <p class="table-note">The acceleration window drifts because nobody owns the date. Time since this file launched, and counting: <span data-since="2026-12-22T14:00:00-05:00" style="font-variant-numeric:tabular-nums;font-weight:600">counting</span></p>
   </div>
 </section>
