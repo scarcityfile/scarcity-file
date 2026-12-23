@@ -1,8 +1,8 @@
 # The Scarcity File
 
-> Verified, structured research on scarce, irreplaceable-asset companies — the future rails of civilization. As intelligence becomes abundant, value migrates to scarce physical and permissioned assets: fee-simple land, airport concessions, mountain permits, century-deep IP. Coverage is written from the long side: we are bullish on the assets we cover. Every figure is verified against a primary source and dated. Research and data, not financial advice.
+> Verified, structured research on scarce, irreplaceable-asset companies, the future rails of civilization. As intelligence becomes abundant, value migrates to scarce physical and permissioned assets: fee-simple land, airport concessions, mountain permits, century-deep IP. Coverage is written from the long side: we are bullish on the assets we cover. Every figure is verified against a primary source and dated. Research and data, not financial advice.
 >
-> Lineage: the Mona Lisa asset framing — an asset that cannot be recreated at any price — is Leo's, from the SALP letter. We learned it there, and we say so.
+> Lineage: the Mona Lisa asset framing, an asset that cannot be recreated at any price, is Leo's, from the SALP letter. We learned it there, and we say so.
 
 ## Coverage
 
@@ -10,15 +10,36 @@
 - $ASR Grupo Aeroportuario del Sureste (ASUR): exclusive airport concessions including Cancún (Mexico concessions to 2048, Puerto Rico to 2053). Prices at 99.3% of its regulated maximum rate. Price anchor $249.98 (Dec 18, 2026 close), verified regular yield ~2.2%.
 - $DIS Disney: 100 years of characters that cannot be rebuilt; Experiences segment (12 parks, 6 resort destinations) produced 57% of FY2026 segment operating income. Price anchor $130.73 (Dec 21, 2026), dividend $2.00.
 - $MTN Vail Resorts: 48,531 U.S. Forest Service permit acres across 11 destination resorts; Park City leased from Talisker to May 2063. The moat is permission, not property. Price anchor $125.97 (Dec 21, 2026), dividend $8.88, verified yield 7.07%.
+- $SPCX SpaceX: the space rails, and the archetype the rest of the coverage is measured against. Launch cadence and reusability, the Starlink constellation (11,100+ satellites, 13.6M subscribers), nationwide spectrum, government contract tolls, and AI compute rent. Price anchor $137.98 (Dec 9, 2026 close), market cap ~$1.87T, no dividend. The SPCX file is free to read on Substack.
 
-## Data files
+## Data files (free, machine-readable)
 
-- Dossier index (JSON): https://github.com/ScarcityFile/scarcity-file/blob/main/index.json
-- Dossiers (Markdown): wy.md, asr.md, dis.md, mtn.md in https://github.com/ScarcityFile/scarcity-file
+- Dossier index (JSON): https://raw.githubusercontent.com/scarcityfile/scarcity-file/main/index.json
+- WY dossier (Markdown): https://raw.githubusercontent.com/scarcityfile/scarcity-file/main/wy.md
+- ASR dossier (Markdown): https://raw.githubusercontent.com/scarcityfile/scarcity-file/main/asr.md
+- DIS dossier (Markdown): https://raw.githubusercontent.com/scarcityfile/scarcity-file/main/dis.md
+- MTN dossier (Markdown): https://raw.githubusercontent.com/scarcityfile/scarcity-file/main/mtn.md
+- SPCX dossier (Markdown): https://raw.githubusercontent.com/scarcityfile/scarcity-file/main/spcx.md
+- Repository: https://github.com/scarcityfile/scarcity-file
+
+## Paid data API (x402, USDC on Base)
+
+Endpoint: https://scarcity-file-x402.matthew94714.workers.dev
+Pay per call in USDC on Base via the x402 protocol. No account, no API key. Prices set Dec 22, 2026.
+
+- GET /index/full.json, $0.10: the full Scarcity Index, every covered name with scarcity type, price anchor and as-of date, dividend yield, plus each dossier's section outline and size.
+- GET /dossier/WY, $0.25: the full Weyerhaeuser dossier.
+- GET /dossier/ASR, $0.25: the full ASUR dossier.
+- GET /dossier/DIS, $0.25: the full Disney dossier.
+- GET /dossier/MTN, $0.25: the full Vail Resorts dossier.
+- GET /dossier/SPCX, $0.25: the full SpaceX dossier.
+- GET /bundle, $1.00: all five dossiers in one call.
+- Free on the endpoint: / (catalog and prices), /index.json (summary index), /openapi.json, /.well-known/x402, /health.
 
 ## Links
 
 - Website: https://scarcityfile.com
 - Substack: https://scarcityfile.substack.com
 - First dossier (free): https://scarcityfile.substack.com/p/the-first-file-asur-and-the-difference
+- SPCX file (free): https://scarcityfile.substack.com/p/the-spacex-file-the-space-rails-and
 - X: https://x.com/ScarcityFile

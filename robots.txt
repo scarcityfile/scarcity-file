@@ -1,0 +1,29 @@
+# The Scarcity File, robots.txt
+# Posture: maximum visibility. All crawlers are welcome, including AI search
+# and training bots. Nothing on this site is blocked.
+
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://scarcityfile.com/sitemap.xml
