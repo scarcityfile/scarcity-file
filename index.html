@@ -144,10 +144,9 @@
   td.ticker{font-family:'Syne',sans-serif;font-weight:800;font-size:19px;white-space:nowrap}
   td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
   @keyframes waitDrift { 0% { transform: translateX(0); } 50% { transform: translateX(10px); } 100% { transform: translateX(0); } }
-    .manifest-scroll { max-height: 212px; overflow-y: auto; padding-right: 8px; scrollbar-width: thin; scrollbar-color: #B9AF9C transparent; }
-    .manifest-scroll::-webkit-scrollbar { width: 6px; }
-    .manifest-scroll::-webkit-scrollbar-thumb { background: #B9AF9C; border-radius: 3px; }
-    .mrow { display: flex; align-items: center; gap: 12px; padding: 7px 6px; border-radius: 6px; transition: background .2s; cursor: default; }
+    .manifest-revolver { height: 140px; overflow: hidden; position: relative; cursor: ns-resize; }
+    .mrevolver-track { will-change: transform; }
+    .mrow { display: flex; align-items: center; gap: 12px; height: 28px; padding: 0 6px; border-radius: 6px; transition: background .2s; cursor: default; box-sizing: border-box; }
     .mrow:hover { background: rgba(185,175,156,.18); }
     .mlabel { flex: 0 0 108px; font-weight: 700; font-size: 13px; }
     .mtrack { position: relative; flex: 1; height: 12px; background: rgba(17,17,17,.06); border-radius: 2px; }
@@ -244,7 +243,7 @@
   <div class="wrap">
     <h2>The Manifest</h2>
     <p class="intro">The singularity started in 2026. We are in year one, and full acceleration lands inside five years. After that comes the long wait, and the only question that matters is what you loaded before it started. Each bar below is a tenure in the coverage, drawn to scale against the wait.</p>
-    <svg viewBox="0 0 1000 96" role="img" aria-label="A countdown bar from 2026 to full acceleration by 2031, followed by the long wait" style="width:100%;height:auto;display:block">
+    <svg viewBox="0 0 1000 122" role="img" aria-label="A countdown bar from 2026 to full acceleration by 2031, followed by the long wait. The years before the window are the loading window, the only decision there is. After it, no more loading, only consequences." style="width:100%;height:auto;display:block">
       <rect x="40" y="34" width="925" height="22" fill="none" stroke="#111111" stroke-width="2"/>
       <rect x="40" y="34" width="330" height="22" fill="#111111"/>
       <g class="wait-window"><rect x="330" y="20" width="52" height="50" fill="#B9AF9C" opacity="0.6"/></g>
@@ -253,16 +252,20 @@
       <text x="40" y="76" font-family="Inter, sans-serif" font-size="12" fill="#111111" opacity="0.7">2026, year one, you are here</text>
       <text x="356" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#111111" opacity="0.7">by 2031 at the latest</text>
       <text x="960" y="76" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#111111" opacity="0.7">the scale gives up long before the wait does</text>
+      <text x="185" y="98" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#111111">the loading window, the only decision there is</text>
+      <text x="700" y="98" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#111111">after the window, no more loading, only consequences</text>
       <line x1="382" y1="84" x2="382" y2="306" stroke="#B9AF9C" stroke-width="1.5" stroke-dasharray="4 5"/>
     </svg>
-    <div class="manifest-scroll" id="manifestScroll">
+    <div class="manifest-revolver" id="manifestRevolver"><div class="mrevolver-track" id="mrevolverTrack">
       <div class="mrow"><span class="mlabel">WY, land</span><span class="mtrack"><span class="mbar" style="left:0;width:100%"></span></span><span class="mnote">no expiry, covers all of it</span></div>
       <div class="mrow"><span class="mlabel">DIS, IP</span><span class="mtrack"><span class="mbar" style="left:0;width:100%;opacity:.85"></span></span><span class="mnote">held while believed</span></div>
       <div class="mrow"><span class="mlabel">SPCX, rails</span><span class="mtrack"><span class="mbar" style="left:0;width:100%;opacity:.7"></span></span><span class="mnote">no expiry, defended by cadence</span></div>
       <div class="mrow"><span class="mlabel">MTN, permits</span><span class="mtrack"><span class="mbar" style="left:0;width:5.2%;opacity:.45"></span><span class="mbar" style="left:6.9%;width:15.5%;opacity:.45"></span><span class="mbar" style="left:24.1%;width:39.7%;opacity:.45"></span><span class="mbar" style="left:65.5%;width:22.4%;opacity:.45"></span></span><span class="mnote">a ladder, 2029 to 2077</span></div>
       <div class="mrow"><span class="mlabel">ASR, concession</span><span class="mtrack"><span class="mbar" style="left:0;width:39%;opacity:.55"></span><span class="mbar" style="left:39%;width:7.6%;opacity:.3"></span></span><span class="mnote">Mexico ends 2048, Puerto Rico 2053</span></div>
-    </div>
-    <p class="table-note">The bars share one scale, one year the same step everywhere, and the chart runs out in 2084. Tenures with no expiry run off the edge on purpose. As coverage grows, the list scrolls, find your company and see how much of the wait it covers.</p>
+      <div class="mrow"><span class="mlabel">TPL, land</span><span class="mtrack"><span class="mbar" style="left:0;width:100%;opacity:.92"></span></span><span class="mnote">no expiry, owns the ground itself</span></div>
+    </div></div>
+    <p class="table-note">The bars share one scale, one year the same step everywhere, and the chart runs out in 2084. Tenures with no expiry run off the edge on purpose. Five barrels show at a time and the cylinder revolves, scroll over it, tap it, or just wait, and every name cycles through. TPL rides the cylinder ahead of its file.</p>
+    <p class="intro">Everything to the right of the window is consequences. Everything to the left of it is still a choice. This file exists to check the cargo while the choosing can still change it.</p>
 
     <p class="intro">The long wait is simply the part after. The machines finish getting smarter, quickly, and then life goes on for a very long time. People still fly home for holidays. They still ski, still take their children to see the characters, still need things carried into orbit. Nothing about the wait is dramatic, and that is the problem it sets: whatever you own has to keep working, and keep collecting, through all of that ordinary time, in whatever money comes next. These are the things we think can.</p>
     <p class="table-note">The acceleration window drifts because nobody owns the date. Time since this file launched, and counting: <span data-since="2026-12-22T14:00:00-05:00" style="font-variant-numeric:tabular-nums;font-weight:600">counting</span></p>
@@ -604,6 +607,37 @@
       if (j['pax-gold'] && j['pax-gold'].usd) rates.XAU = 1 / j['pax-gold'].usd;
     })
     .catch(function(){});
+})();
+</script>
+<script>
+(function(){
+  var track = document.getElementById('mrevolverTrack');
+  if (!track) return;
+  var ROW = 28, busy = false, hover = false;
+  function rotate(dir){
+    if (busy || track.children.length <= 5) return;
+    busy = true;
+    if (dir > 0) {
+      track.style.transition = 'transform .5s cubic-bezier(.65,.05,.36,1)';
+      track.style.transform = 'translateY(-' + ROW + 'px)';
+      setTimeout(function(){ track.style.transition = 'none'; track.appendChild(track.children[0]); track.style.transform = 'translateY(0)'; busy = false; }, 530);
+    } else {
+      track.style.transition = 'none';
+      track.insertBefore(track.children[track.children.length - 1], track.children[0]);
+      track.style.transform = 'translateY(-' + ROW + 'px)';
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        track.style.transition = 'transform .5s cubic-bezier(.65,.05,.36,1)';
+        track.style.transform = 'translateY(0)';
+        setTimeout(function(){ busy = false; }, 530);
+      }); });
+    }
+  }
+  var box = document.getElementById('manifestRevolver');
+  box.addEventListener('wheel', function(e){ e.preventDefault(); rotate(e.deltaY > 0 ? 1 : -1); }, { passive: false });
+  box.addEventListener('click', function(){ rotate(1); });
+  box.addEventListener('mouseenter', function(){ hover = true; });
+  box.addEventListener('mouseleave', function(){ hover = false; });
+  setInterval(function(){ if (!hover) rotate(1); }, 4200);
 })();
 </script>
 <script>
