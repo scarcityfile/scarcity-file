@@ -123,17 +123,20 @@
   section .intro{max-width:700px;margin-bottom:36px;color:#2b2b2b}
 
   /* Tenure clock */
-  .clock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .clock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
   .clock-card{
-    background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;
+    background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;
+    position:relative;transition:transform .25s ease,box-shadow .25s ease;
   }
-  .clock-card .asset{font-family:'Syne',sans-serif;font-weight:800;font-size:18px}
-  .clock-card .form{font-size:13px;color:var(--taupe-dark);margin:2px 0 12px}
-  .clock-card .count{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
-  .clock-card .count small{display:block;font-size:12.5px;font-weight:500;color:var(--taupe-dark);letter-spacing:0.06em;text-transform:uppercase;margin-top:4px}
-  .clock-card .expiry{font-size:13.5px;margin-top:10px;color:#333}
+  .clock-card:hover{transform:scale(1.2);box-shadow:0 14px 34px rgba(17,17,17,.22);z-index:5}
+  .clock-card .tick{font-family:'Syne',sans-serif;font-weight:800;font-size:27px;line-height:1;letter-spacing:0.01em}
+  .clock-card .asset{font-weight:600;font-size:15px;margin-top:6px}
+  .clock-card .form{font-size:12px;color:var(--taupe-dark);margin:2px 0 10px}
+  .clock-card .count{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
+  .clock-card .count small{display:block;font-size:11px;font-weight:500;color:var(--taupe-dark);letter-spacing:0.06em;text-transform:uppercase;margin-top:4px}
+  .clock-card .expiry{font-size:12.5px;margin-top:8px;color:#333}
   .clock-card.perpetual{border-color:var(--ink);border-width:2px}
-  .clock-card.perpetual .count{font-family:'Syne',sans-serif;font-size:24px}
+  .clock-card.perpetual .count{font-family:'Syne',sans-serif;font-size:19px}
 
   /* Index table */
   .table-scroll{overflow-x:auto}
@@ -233,7 +236,7 @@
         <input type="email" name="email" required placeholder="Your email address" aria-label="Email address">
         <button class="btn" type="submit">Get the files</button>
       </form>
-      <div class="note">Free to subscribe. The full dossiers go to subscribers on Substack, the ASR, DIS and SpaceX files are free to read now.</div>
+      <div class="note">Free to subscribe. The full dossiers go to subscribers on Substack, the ASR, DIS, SpaceX and RACE files are free to read now.</div>
     </div>
   </div>
 </div>
@@ -264,6 +267,7 @@
       <div class="mrow"><span class="mlabel">MTN, permits</span><span class="mtrack"><span class="mbar" style="left:0;width:5.2%;opacity:.45"></span><span class="mbar" style="left:6.9%;width:15.5%;opacity:.45"></span><span class="mbar" style="left:24.1%;width:39.7%;opacity:.45"></span><span class="mbar" style="left:65.5%;width:22.4%;opacity:.45"></span></span><span class="mnote">a ladder, 2029 to 2077</span></div>
       <div class="mrow"><span class="mlabel">ASR, concession</span><span class="mtrack"><span class="mbar" style="left:0;width:39%;opacity:.55"></span><span class="mbar" style="left:39%;width:7.6%;opacity:.3"></span></span><span class="mnote">Mexico ends 2048, Puerto Rico 2053</span></div>
       <div class="mrow"><span class="mlabel">TPL, land</span><span class="mtrack"><span class="mbar" style="left:0;width:100%;opacity:.92"></span></span><span class="mnote">no expiry, owns the ground itself</span></div>
+      <div class="mrow"><span class="mlabel">RACE, brand</span><span class="mtrack"><span class="mbar" style="left:0;width:100%;opacity:.8"></span></span><span class="mnote">no expiry, tested since 1947, not going anywhere</span></div>
     </div></div>
     <p class="table-note">The bars share one scale, one year the same step everywhere, and the chart runs out in 2084. Tenures with no expiry run off the edge on purpose. Five barrels show at a time and the cylinder revolves, scroll over it, tap it, or just wait, and every name cycles through. TPL rides the cylinder ahead of its file.</p>
     <p class="intro">Everything to the right of the window is consequences. Everything to the left of it is still a choice. This file exists to check the cargo while the choosing can still change it.</p>
@@ -276,7 +280,7 @@
 <section id="tenure-clock">
   <div class="wrap">
     <h2>The Tenure Clock</h2>
-    <p class="intro">Scarcity has a term. Every permit, lease and concession in the coverage universe runs against a date, except one. These are the countdowns that matter, ticking live.</p>
+    <p class="intro">Scarcity has a term. Every permit, lease and concession in the coverage universe runs against a date, ticking live below. The perpetual holdings, fee-simple land, trademarks, the brand itself, carry no date at all.</p>
     <div class="clock-grid" id="clockGrid"></div>
   </div>
 </section>
@@ -285,7 +289,7 @@
 <section id="scarcity-index">
   <div class="wrap">
     <h2>The Scarcity Index</h2>
-    <p class="intro">Five names on the board. Each holds its scarcity in a different form, outright ownership, sovereign concession, owned IP, federal permission, and manufactured scarcity defended by cadence. We are bullish on the assets we cover; the figures below are the verified ones.</p>
+    <p class="intro">Six names on the board. Each holds its scarcity in a different form, outright ownership, sovereign concession, owned IP, federal permission, manufactured scarcity defended by cadence, and a brand that rations itself. We are bullish on the assets we cover; the figures below are the verified ones.</p>
     <p class="fx-note">Prices are claims on real assets, quoted here in dollars only because dollars are today's measuring stick. View them in whatever unit you trust:
       <select id="fxSelect" aria-label="Display currency">
         <option value="USD" selected>US dollars</option>
@@ -353,6 +357,14 @@
             <td class="num price-cell" data-usd="137.98">$137.98<br><small>Dec 9, 2026</small></td>
             <td class="num">0%</td>
           </tr>
+          <tr>
+            <td class="ticker">RACE</td>
+            <td>Ferrari N.V.</td>
+            <td>The Prancing Horse brand, founded 1947 in Maranello, monetized through production deliberately capped near 13,600 cars a year, plus sponsorship, commercial and brand revenue</td>
+            <td>Brand tenure, trademark with no expiry. Tested since 1947, survived the founder, two ownership regimes and a public listing; the production cap is the covenant that keeps it</td>
+            <td class="num price-cell" data-usd="404.47">$404.47<br><small>Dec 21, 2026</small></td>
+            <td class="num">~1.0%</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -364,7 +376,7 @@
 <section id="the-files">
   <div class="wrap">
     <h2>The Files</h2>
-    <p class="intro">Five names on the board. Each dossier answers three questions: what is the asset, why can't it be replicated, and what toll does it charge?</p>
+    <p class="intro">Six names on the board. Each dossier answers three questions: what is the asset, why can't it be replicated, and what toll does it charge?</p>
     <div class="files-grid">
 
       <div class="file-card">
@@ -407,6 +419,14 @@
         <a class="btn" href="https://scarcityfile.substack.com/p/the-spacex-file-the-space-rails-and">Read the full SpaceX dossier, free</a>
       </div>
 
+      <div class="file-card">
+        <div><span class="tick">RACE</span><span class="co">Ferrari</span></div>
+        <p>Scarcity as discipline. Ferrari could sell far more cars than it builds; it caps production near 13,600 a year, allocates the limited series to its own owners, and lets the waiting list do the pricing. The asset is a trademark minted in 1947 with no expiry date, and the production cap is the rent Ferrari pays to keep it alive. Revenue per car climbed from Euro 372 thousand in 2019 to Euro 524 thousand in 2025 while the volume stood still.</p>
+        <div class="tenure">Tenure: Brand tenure, trademark, no expiry · Verified yield ~1.0%</div>
+        <div class="spacer"></div>
+        <a class="btn" href="https://scarcityfile.substack.com/p/the-race-file-elongated-ferrari-and">Read the full RACE dossier, free</a>
+      </div>
+
     </div>
   </div>
 </section>
@@ -427,7 +447,7 @@
       </a>
       <a class="agent-link" href="https://github.com/scarcityfile/scarcity-file">
         <div class="t">The repository</div>
-        <div class="d">github.com/scarcityfile/scarcity-file, README, index, and all four dossiers in Markdown.</div>
+        <div class="d">github.com/scarcityfile/scarcity-file, README, index, and all six dossiers in Markdown.</div>
       </a>
       <a class="agent-link" href="https://github.com/scarcityfile/scarcity-file/blob/main/wy.md">
         <div class="t">wy.md</div>
@@ -444,6 +464,10 @@
       <a class="agent-link" href="https://github.com/scarcityfile/scarcity-file/blob/main/mtn.md">
         <div class="t">mtn.md</div>
         <div class="d">Vail Resorts dossier, the full permit and lease tenure inventory.</div>
+      </a>
+      <a class="agent-link" href="https://github.com/scarcityfile/scarcity-file/blob/main/race.md">
+        <div class="t">race.md</div>
+        <div class="d">Ferrari dossier, brand tenure with no expiry, production capped by policy.</div>
       </a>
     </div>
     <pre class="json">[
@@ -520,16 +544,26 @@
 <script>
   // Tenure Clock, live countdowns to the expiry dates in the dossiers.
   var clocks = [
-    { name: "Breckenridge", form: "MTN · Forest Service permit, 5,702 acres", target: "2029-12-31T23:59:59", label: "Permit expires Dec 31, 2029" },
-    { name: "Vail Mountain", form: "MTN · Forest Service permit, 12,353 acres", target: "2031-12-01T23:59:59", label: "Permit expires Dec 1, 2031" },
-    { name: "Keystone", form: "MTN · Forest Service permit, 8,376 acres", target: "2032-12-31T23:59:59", label: "Permit expires 2032" },
-    { name: "Beaver Creek", form: "MTN · Forest Service permit, 3,801 acres", target: "2039-12-31T23:59:59", label: "Permit expires 2039" },
-    { name: "Heavenly", form: "MTN · Forest Service permit, 7,050 acres", target: "2042-12-31T23:59:59", label: "Permit expires 2042" },
-    { name: "ASR, Mexico", form: "ASUR · Sovereign concession, 9 airports", target: "2048-11-01T00:00:00", label: "Concessions expire 2048" },
-    { name: "ASR, Puerto Rico", form: "ASUR · San Juan concession", target: "2053-12-31T23:59:59", label: "Concession to 2053" },
-    { name: "Park City", form: "MTN · Talisker lease, 8,900 acres", target: "2063-05-31T23:59:59", label: "Lease runs to May 2063, plus renewal options" },
-    { name: "Whistler Blackcomb", form: "MTN · BC Crown land Master Development Agreements", target: "2077-02-28T23:59:59", label: "Agreements to Feb 2077, replaceable for 60 more years" },
-    { name: "WY, Timberland", form: "Weyerhaeuser · Fee simple, ~10.4M acres", target: null, label: "Owned outright. No expiry, no counterparty." }
+    { ticker: "MTN", name: "Breckenridge", form: "Forest Service permit, 5,702 acres", target: "2029-12-31T23:59:59", label: "Permit expires Dec 31, 2029" },
+    { ticker: "MTN", name: "Vail Mountain", form: "Forest Service permit, 12,353 acres", target: "2031-12-01T23:59:59", label: "Permit expires Dec 1, 2031" },
+    { ticker: "MTN", name: "Keystone", form: "Forest Service permit, 8,376 acres", target: "2032-12-31T23:59:59", label: "Permit expires 2032" },
+    { ticker: "MTN", name: "Beaver Creek", form: "Forest Service permit, 3,801 acres", target: "2039-12-31T23:59:59", label: "Permit expires 2039" },
+    { ticker: "MTN", name: "Heavenly", form: "Forest Service permit, 7,050 acres", target: "2042-12-31T23:59:59", label: "Permit expires 2042" },
+    { ticker: "ASR", name: "Mexico", form: "ASUR · Sovereign concession, 9 airports", target: "2048-11-01T00:00:00", label: "Concessions expire 2048" },
+    { ticker: "ASR", name: "Puerto Rico", form: "ASUR · San Juan concession", target: "2053-12-31T23:59:59", label: "Concession to 2053" },
+    { ticker: "MTN", name: "Park City", form: "Talisker lease, 8,900 acres", target: "2063-05-31T23:59:59", label: "Lease runs to May 2063, plus renewal options" },
+    { ticker: "MTN", name: "Whistler Blackcomb", form: "BC Crown land Master Development Agreements", target: "2077-02-28T23:59:59", label: "Agreements to Feb 2077, replaceable for 60 more years" },
+    { ticker: "DIS", name: "Copyrights", form: "Rolling expirations, one year of works lapses every January 1", target: "2027-01-01T00:00:00", label: "Next cohort lapses Jan 1, 2027 (1931 works); Steamboat Willie already lapsed in 2024" },
+    { ticker: "SPCX", name: "EchoStar Spectrum", form: "About 65 MHz nationwide, FCC transfer approved May 2026", target: "2027-11-30T23:59:59", label: "Final closing targeted Nov 30, 2027" },
+    { ticker: "WY", name: "Timberland", form: "Weyerhaeuser · Fee simple, ~10.4M acres", target: null, label: "Owned outright. No expiry, no counterparty." },
+    { ticker: "TPL", name: "Surface Acres", form: "Texas Pacific Land · Fee simple, ~882,000 surface acres", target: null, label: "Owned outright. No expiry, no counterparty." },
+    { ticker: "DIS", name: "The Canon", form: "Trademark on the characters as brand identifiers", target: null, label: "Perpetual while used and defended. No expiry." },
+    { ticker: "DIS", name: "Walt Disney World", form: "About 25,000 acres owned outright in Florida", target: null, label: "Owned outright. No expiry, no counterparty." },
+    { ticker: "SPCX", name: "Launch Sites", form: "Starbase, Texas and the Florida pads, permitted sites", target: null, label: "Manufactured scarcity. Permitted sites, defended by cadence, no expiry date." },
+    { ticker: "SPCX", name: "Starbase Louisiana", form: "125,000 acres, Pecan Island, PILOT lease via the parish Industrial Development Board", target: null, countLabel: "To 2050", label: "PILOT payments scheduled to 2050 · first launch targeted 2029" },
+    { ticker: "SPCX", name: "Colossus Compute", form: "Memphis compute contracts, Anthropic and Google rent", target: null, countLabel: "Contract term", label: "A contract term, not a tenure: initial periods end early 2027, terminable on 90 days notice after." },
+    { ticker: "RACE", name: "The Brand", form: "Ferrari · The Prancing Horse, founded 1947, Maranello", target: null, label: "Trademark tenure, no expiry. Tested since 1947 and built to survive the singularity; the production cap is the maintenance covenant." },
+    { ticker: "RACE", name: "The Order Book", form: "Ferrari · Order visibility reported at the Q3 2026 results, November 2026", target: null, countLabel: "Into 2028", label: "The queue is the shortest dated entry on this clock, and the most sensitive gauge of belief." }
   ];
 
   var grid = document.getElementById('clockGrid');
@@ -538,8 +572,9 @@
     card.className = 'clock-card' + (c.target ? '' : ' perpetual');
     var countHtml = c.target
       ? '<div class="count" id="clock-' + i + '">-<small>days remaining</small></div>'
-      : '<div class="count">Perpetual</div>';
+      : '<div class="count">' + (c.countLabel || 'Perpetual') + '</div>';
     card.innerHTML =
+      '<div class="tick">' + c.ticker + '</div>' +
       '<div class="asset">' + c.name + '</div>' +
       '<div class="form">' + c.form + '</div>' +
       countHtml +

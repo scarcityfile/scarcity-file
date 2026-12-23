@@ -11,6 +11,7 @@
 - $DIS Disney: 100 years of characters that cannot be rebuilt; Experiences segment (12 parks, 6 resort destinations) produced 57% of FY2026 segment operating income. Price anchor $130.73 (Dec 21, 2026), dividend $2.00.
 - $MTN Vail Resorts: 48,531 U.S. Forest Service permit acres across 11 destination resorts; Park City leased from Talisker to May 2063. The moat is permission, not property. Price anchor $125.97 (Dec 21, 2026), dividend $8.88, verified yield 7.07%.
 - $SPCX SpaceX: the space rails, and the archetype the rest of the coverage is measured against. Launch cadence and reusability, the Starlink constellation (11,100+ satellites, 13.6M subscribers), nationwide spectrum, government contract tolls, and AI compute rent. Price anchor $137.98 (Dec 9, 2026 close), market cap ~$1.87T, no dividend. The SPCX file is free to read on Substack.
+- $RACE Ferrari: the Prancing Horse brand, founded 1947 in Maranello, held as trademark tenure with no expiry and maintained by a production cap near 13,600 cars a year. Revenue per car Euro 524 thousand in 2025, the order book reaches into 2028. Price anchor $404.47 (Dec 21, 2026 close), dividend Euro 3.615, verified yield about 1.0%. The RACE file is free to read on Substack.
 
 ## Data files (free, machine-readable)
 
@@ -20,21 +21,27 @@
 - DIS dossier (Markdown): https://raw.githubusercontent.com/scarcityfile/scarcity-file/main/dis.md
 - MTN dossier (Markdown): https://raw.githubusercontent.com/scarcityfile/scarcity-file/main/mtn.md
 - SPCX dossier (Markdown): https://raw.githubusercontent.com/scarcityfile/scarcity-file/main/spcx.md
+- RACE dossier (Markdown): https://raw.githubusercontent.com/scarcityfile/scarcity-file/main/race.md
 - Repository: https://github.com/scarcityfile/scarcity-file
 
 ## Paid data API (x402, USDC on Base)
 
 Endpoint: https://scarcity-file-x402.matthew94714.workers.dev
-Pay per call in USDC on Base via the x402 protocol. No account, no API key. Prices set Dec 22, 2026.
+Pay per call in USDC on Base via the x402 protocol. No account, no API key. Prices set Dec 22, 2026; replaced Dec 23, 2026 with a super cheap ladder whose most expensive item is the bundle at $0.10.
 
-- GET /index/full.json, $0.10: the full Scarcity Index, every covered name with scarcity type, price anchor and as-of date, dividend yield, plus each dossier's section outline and size.
-- GET /dossier/WY, $0.25: the full Weyerhaeuser dossier.
-- GET /dossier/ASR, $0.25: the full ASUR dossier.
-- GET /dossier/DIS, $0.25: the full Disney dossier.
-- GET /dossier/MTN, $0.25: the full Vail Resorts dossier.
-- GET /dossier/SPCX, $0.25: the full SpaceX dossier.
-- GET /bundle, $1.00: all five dossiers in one call.
-- Free on the endpoint: / (catalog and prices), /index.json (summary index), /openapi.json, /.well-known/x402, /health.
+- GET /facts/:ticker, $0.005: a structured fact sheet for one covered name (WY, ASR, DIS, MTN, SPCX, RACE): price anchor and date, market capitalization, dividend per share, yield and latest distribution, tenure form and key dates, and the name's key verified asset figures.
+- GET /tenure/:ticker, $0.005: the Tenure Clock data for one covered name: every tenure entry with its form, expiry or target date or perpetual label, and key quantity.
+- GET /verdict/:ticker, $0.01: a deliberately thin verdict object for one covered name: bullish stance, the scarcity mechanism in one line, anchor price and date, yield, and a pointer to the full dossier.
+- GET /screen, $0.02: the full coverage board as structured JSON, all six names with ticker, company, anchor price and date, yield, tenure form, and the paid dossier URL per name.
+- GET /index/full.json, $0.05: the full Scarcity Index, every covered name with scarcity type, price anchor and as-of date, dividend yield, plus each dossier's section outline and size.
+- GET /dossier/WY, $0.05: the full Weyerhaeuser dossier.
+- GET /dossier/ASR, $0.05: the full ASUR dossier.
+- GET /dossier/DIS, $0.05: the full Disney dossier.
+- GET /dossier/MTN, $0.05: the full Vail Resorts dossier.
+- GET /dossier/SPCX, $0.05: the full SpaceX dossier.
+- GET /dossier/RACE, $0.05: the full Ferrari dossier.
+- GET /bundle, $0.10: all six dossiers in one call, the most expensive item in the catalog.
+- Free on the endpoint: / (catalog and prices), /index.json (summary index), /preview/:ticker (metadata preview of a dossier), /openapi.json, /.well-known/x402, /health.
 
 ## Links
 
@@ -42,4 +49,5 @@ Pay per call in USDC on Base via the x402 protocol. No account, no API key. Pric
 - Substack: https://scarcityfile.substack.com
 - First dossier (free): https://scarcityfile.substack.com/p/the-first-file-asur-and-the-difference
 - SPCX file (free): https://scarcityfile.substack.com/p/the-spacex-file-the-space-rails-and
+- RACE file (free): https://scarcityfile.substack.com/p/the-race-file-elongated-ferrari-and
 - X: https://x.com/ScarcityFile
