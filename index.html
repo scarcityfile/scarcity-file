@@ -143,7 +143,9 @@
   tr:last-child td{border-bottom:none}
   td.ticker{font-family:'Syne',sans-serif;font-weight:800;font-size:19px;white-space:nowrap}
   td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-  .table-note{font-size:13.5px;color:var(--taupe-dark);margin-top:12px}
+  .fx-note select { font: inherit; background: transparent; border: 1px solid #B9AF9C; border-radius: 4px; padding: 2px 6px; color: inherit; }
+    .fx-rate { opacity: .75; font-size: .9em; margin-left: 8px; }
+    .table-note{font-size:13.5px;color:var(--taupe-dark);margin-top:12px}
 
   /* Files */
   .files-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
@@ -237,6 +239,20 @@
   <div class="wrap">
     <h2>The Scarcity Index</h2>
     <p class="intro">Five names on the board. Each holds its scarcity in a different form, outright ownership, sovereign concession, owned IP, federal permission, and manufactured scarcity defended by cadence. We are bullish on the assets we cover; the figures below are the verified ones.</p>
+    <p class="fx-note">Prices are claims on real assets, quoted here in dollars only because dollars are today's measuring stick. View them in whatever unit you trust:
+      <select id="fxSelect" aria-label="Display currency">
+        <option value="USD" selected>US dollars</option>
+        <option value="EUR">Euros</option>
+        <option value="GBP">British pounds</option>
+        <option value="JPY">Japanese yen</option>
+        <option value="MXN">Mexican pesos</option>
+        <option value="CHF">Swiss francs</option>
+        <option value="XAU">Gold (troy oz)</option>
+        <option value="BTC">Bitcoin</option>
+        <option value="ETH">Ethereum</option>
+      </select>
+      <span id="fxRate" class="fx-rate"></span>
+    </p>
     <div class="table-scroll">
       <table>
         <thead>
@@ -255,7 +271,7 @@
             <td>Weyerhaeuser Company</td>
             <td>~10.4M acres of U.S. timberland owned in fee simple, plus ~14M acres under long-term licenses in Canada</td>
             <td>Fee-simple land ownership, perpetual, no counterparty</td>
-            <td class="num">$18.72<br><small>Dec 21, 2026</small></td>
+            <td class="num price-cell" data-usd="18.72">$18.72<br><small>Dec 21, 2026</small></td>
             <td class="num">4.49%</td>
           </tr>
           <tr>
@@ -263,7 +279,7 @@
             <td>Grupo Aeroportuario del Sureste (ASUR)</td>
             <td>Airport operating concessions, 9 airports in southeast Mexico (Cancún core), plus Puerto Rico, Colombia and Brazil portfolios</td>
             <td>Government concession, exclusive, Mexico expires 2048; extension is a political grant, not a right</td>
-            <td class="num">$249.98<br><small>Dec 18, 2026</small></td>
+            <td class="num price-cell" data-usd="249.98">$249.98<br><small>Dec 18, 2026</small></td>
             <td class="num">~2.2%</td>
           </tr>
           <tr>
@@ -271,7 +287,7 @@
             <td>The Walt Disney Company</td>
             <td>Entertainment IP library (Disney/Pixar/Marvel/Star Wars/ESPN) plus 12 theme parks, 6 resort destinations and an 8-ship cruise line</td>
             <td>Intellectual property and franchise scarcity, monetized through owned physical destinations</td>
-            <td class="num">$130.73<br><small>Dec 21, 2026</small></td>
+            <td class="num price-cell" data-usd="130.73">$130.73<br><small>Dec 21, 2026</small></td>
             <td class="num">1.53%</td>
           </tr>
           <tr>
@@ -279,7 +295,7 @@
             <td>Vail Resorts, Inc.</td>
             <td>42 operated resorts; destination terrain held under Forest Service permits (48,531 acres at 11 resorts) and long-term leases (~25,200 acres)</td>
             <td>Government permits and long-term leases, permits expire 2029–2058; Park City lease to May 2063 plus renewal options</td>
-            <td class="num">$125.97<br><small>Dec 21, 2026</small></td>
+            <td class="num price-cell" data-usd="125.97">$125.97<br><small>Dec 21, 2026</small></td>
             <td class="num">7.07%</td>
           </tr>
           <tr>
@@ -287,7 +303,7 @@
             <td>Space Exploration Technologies Corp. (SpaceX)</td>
             <td>Launch services, the Starlink constellation (11,100+ satellites across 174 countries and markets) and AI compute (Colossus data centers, Memphis), plus ~65 MHz of nationwide spectrum being acquired from EchoStar</td>
             <td>Manufactured scarcity: reusability learning curve and launch cadence, orbital shells, spectrum and permitted launch sites</td>
-            <td class="num">$137.98<br><small>Dec 9, 2026</small></td>
+            <td class="num price-cell" data-usd="137.98">$137.98<br><small>Dec 9, 2026</small></td>
             <td class="num">0%</td>
           </tr>
         </tbody>
@@ -503,5 +519,44 @@
   setInterval(tick, 1000);
 </script>
 
+<script>
+(function(){
+  var rates = { USD: 1 };
+  var symbols = { USD: '$', EUR: '\u20AC', GBP: '\u00A3', JPY: '\u00A5', MXN: 'MX$', CHF: 'CHF ' };
+  function fmt(v, code){
+    if (code === 'BTC') return v.toFixed(6) + ' BTC';
+    if (code === 'ETH') return v.toFixed(5) + ' ETH';
+    if (code === 'XAU') return v.toFixed(5) + ' oz gold';
+    var d = (code === 'JPY') ? 0 : 2;
+    return (symbols[code] || code + ' ') + v.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+  }
+  function apply(code){
+    var r = rates[code];
+    document.querySelectorAll('.price-cell').forEach(function(td){
+      var usd = parseFloat(td.getAttribute('data-usd'));
+      var small = td.querySelector('small');
+      td.innerHTML = fmt(usd * r, code) + '<br>' + (small ? small.outerHTML : '');
+    });
+    var note = document.getElementById('fxRate');
+    if (note) {
+      note.textContent = code === 'USD' ? '' : 'At live rates, 1 USD = ' + fmt(r, code) + '. Yields are percentages and do not change with the unit.';
+    }
+  }
+  var sel = document.getElementById('fxSelect');
+  if (sel) sel.addEventListener('change', function(){ apply(sel.value); });
+  fetch('https://api.frankfurter.app/latest?from=USD&to=EUR,GBP,JPY,MXN,CHF')
+    .then(function(r){ return r.json(); })
+    .then(function(j){ Object.keys(j.rates).forEach(function(k){ rates[k] = j.rates[k]; }); })
+    .catch(function(){});
+  fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,pax-gold&vs_currencies=usd')
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if (j.bitcoin && j.bitcoin.usd) rates.BTC = 1 / j.bitcoin.usd;
+      if (j.ethereum && j.ethereum.usd) rates.ETH = 1 / j.ethereum.usd;
+      if (j['pax-gold'] && j['pax-gold'].usd) rates.XAU = 1 / j['pax-gold'].usd;
+    })
+    .catch(function(){});
+})();
+</script>
 </body>
 </html>
