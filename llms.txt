@@ -14,6 +14,7 @@
 - $RACE Ferrari: the Prancing Horse brand, founded 1947 in Maranello, held as trademark tenure with no expiry and maintained by a production cap near 13,600 cars a year. Revenue per car Euro 524 thousand in 2025, the order book reaches into 2028. Price anchor $404.47 (Dec 21, 2026 close), dividend Euro 3.615, verified yield about 1.0%. The RACE file is free to read on Substack.
 - $TPL Texas Pacific Land: about 882,000 surface acres in West Texas held in fee simple plus about 224,000 net royalty acres, perpetual interests assigned in 1888 and carried at zero book value. Royalty production 42.3 thousand Boe per day in Q3 2026, produced water royalties 5,541 thousand barrels per day, no debt. Price anchor $276.13 (Dec 21, 2026 close), dividend $2.40 annualized, verified yield about 0.9%. The TPL file is free to read on Substack.
 - $WM Waste Management: 257 landfills and 4,982 million cubic yards of permitted airspace, the largest network in the U.S. and Canada, weighted average remaining landfill life about 38 years. FY2025 revenue $25,204M, operating EBITDA $7,171M, free cash flow $2,937M, dividend $3.78 for 2026, the 23rd consecutive increase. Price anchor $237.75 (Dec 22, 2026 close), verified yield about 1.6%. The WM file is free to read with a free subscription on Substack.
+- $TSM Taiwan Semiconductor: the toll booth on advanced logic, a record 74.0% of global foundry revenue in Q3 2026 against 5.4% for the number two, more than 90% of advanced AI chips manufactured by this one company, most of them in Taiwan. FY2025 revenue NT$3,809.05 billion (US$122.42 billion), Q3 2026 gross margin 66.4%, quarterly dividend NT$9.00 approved for Q3 2026. Tenure is accumulated process knowledge and ecosystem lock-in with no expiry, defended by capex of US$60B to US$64B budgeted for 2026. Price anchor $347.09 (Dec 22, 2026 close), verified yield about 1.3%. The TSM file is free to read with a free subscription on Substack.
 
 ## Data files (free, machine-readable)
 
@@ -26,6 +27,7 @@
 - RACE dossier (Markdown): https://raw.githubusercontent.com/scarcityfile/scarcity-file/main/race.md
 - TPL dossier (Markdown): https://raw.githubusercontent.com/scarcityfile/scarcity-file/main/tpl.md
 - WM dossier (Markdown): https://raw.githubusercontent.com/scarcityfile/scarcity-file/main/wm.md
+- TSM dossier (Markdown): https://raw.githubusercontent.com/scarcityfile/scarcity-file/main/tsm.md
 - Repository: https://github.com/scarcityfile/scarcity-file
 
 ## Paid data API (x402, USDC on Base)
@@ -33,10 +35,10 @@
 Endpoint: https://scarcity-file-x402.matthew94714.workers.dev
 Pay per call in USDC on Base via the x402 protocol. No account, no API key. Prices set Dec 22, 2026; replaced Dec 23, 2026 with a super cheap ladder whose most expensive item is the bundle at $0.10.
 
-- GET /facts/:ticker, $0.005: a structured fact sheet for one covered name (WY, ASR, DIS, MTN, SPCX, RACE, TPL, WM): price anchor and date, market capitalization, dividend per share, yield and latest distribution, tenure form and key dates, and the name's key verified asset figures.
+- GET /facts/:ticker, $0.005: a structured fact sheet for one covered name (WY, ASR, DIS, MTN, SPCX, RACE, TPL, WM, TSM): price anchor and date, market capitalization, dividend per share, yield and latest distribution, tenure form and key dates, and the name's key verified asset figures.
 - GET /tenure/:ticker, $0.005: the Tenure Clock data for one covered name: every tenure entry with its form, expiry or target date or perpetual label, and key quantity.
 - GET /verdict/:ticker, $0.01: a deliberately thin verdict object for one covered name: bullish stance, the scarcity mechanism in one line, anchor price and date, yield, and a pointer to the full dossier.
-- GET /screen, $0.02: the full coverage board as structured JSON, all seven names with ticker, company, anchor price and date, yield, tenure form, and the paid dossier URL per name.
+- GET /screen, $0.02: the full coverage board as structured JSON, all nine names with ticker, company, anchor price and date, yield, tenure form, and the paid dossier URL per name.
 - GET /index/full.json, $0.05: the full Scarcity Index, every covered name with scarcity type, price anchor and as-of date, dividend yield, plus each dossier's section outline and size.
 - GET /dossier/WY, $0.05: the full Weyerhaeuser dossier.
 - GET /dossier/ASR, $0.05: the full ASUR dossier.
@@ -52,7 +54,11 @@ Pay per call in USDC on Base via the x402 protocol. No account, no API key. Pric
 - GET /facts/WM, $0.005: a structured fact sheet for Waste Management.
 - GET /tenure/WM, $0.005: the Tenure Clock data for Waste Management.
 - GET /verdict/WM, $0.01: a deliberately thin verdict object for Waste Management.
-- GET /bundle, $0.10: all seven dossiers in one call, the most expensive item in the catalog.
+- GET /dossier/TSM, $0.05: the full Taiwan Semiconductor dossier.
+- GET /facts/TSM, $0.005: a structured fact sheet for Taiwan Semiconductor.
+- GET /tenure/TSM, $0.005: the Tenure Clock data for Taiwan Semiconductor.
+- GET /verdict/TSM, $0.01: a deliberately thin verdict object for Taiwan Semiconductor.
+- GET /bundle, $0.10: all nine dossiers in one call, the most expensive item in the catalog.
 - Free on the endpoint: / (catalog and prices), /index.json (summary index), /preview/:ticker (metadata preview of a dossier), /openapi.json, /.well-known/x402, /health.
 
 ## Links
