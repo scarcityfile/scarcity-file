@@ -147,16 +147,16 @@
   td.ticker{font-family:'Syne',sans-serif;font-weight:800;font-size:19px;white-space:nowrap}
   td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
   @keyframes waitDrift { 0% { transform: translateX(0); } 50% { transform: translateX(10px); } 100% { transform: translateX(0); } }
-    .manifest-revolver { height: 140px; overflow: hidden; position: relative; cursor: ns-resize; margin-bottom: 30px; }
+    .manifest-revolver { height: 240px; overflow: hidden; position: relative; cursor: ns-resize; margin-bottom: 30px; }
     .mrevolver-track { will-change: transform; }
-    .mrow { display: flex; align-items: center; gap: 12px; height: 28px; padding: 0 6px; border-radius: 6px; transition: background .2s; cursor: default; box-sizing: border-box; }
+    .mrow { display: flex; align-items: center; gap: 16px; height: 48px; padding: 0 6px; border-radius: 6px; transition: background .2s; cursor: default; box-sizing: border-box; }
     .mrow:hover { background: rgba(185,175,156,.18); }
-    .mlabel { flex: 0 0 108px; font-weight: 700; font-size: 13px; }
-    .mtrack { position: relative; flex: 1; height: 12px; background: rgba(17,17,17,.06); border-radius: 2px; }
-    .mbar { position: absolute; top: 0; height: 12px; background: #111111; border-radius: 2px; transform-origin: left; animation: barGrow 1.2s ease-out both; }
-    .mnote { flex: 0 0 240px; font-size: 11.5px; opacity: .75; }
+    .mlabel { flex: 0 0 132px; font-weight: 700; font-size: 13.5px; }
+    .mtrack { position: relative; flex: 1; height: 14px; background: rgba(17,17,17,.06); border-radius: 2px; }
+    .mbar { position: absolute; top: 0; height: 14px; background: #111111; border-radius: 2px; transform-origin: left; animation: barGrow 1.2s ease-out both; }
+    .mnote { flex: 0 0 330px; font-size: 12.5px; line-height: 1.4; opacity: .75; }
     @keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-    @media (max-width: 640px) { .mnote { display: none; } .mlabel { flex-basis: 84px; } }
+    @media (max-width: 760px) { .mnote { display: none; } .mlabel { flex-basis: 96px; } }
     .wait-window { animation: waitDrift 8s ease-in-out infinite; }
     .fx-note select { font: inherit; background: transparent; border: 1px solid #B9AF9C; border-radius: 4px; padding: 2px 6px; color: inherit; }
     .fx-rate { opacity: .75; font-size: .9em; margin-left: 8px; }
@@ -757,7 +757,7 @@
 (function(){
   var track = document.getElementById('mrevolverTrack');
   if (!track) return;
-  var ROW = 28, busy = false, hover = false;
+  var ROW = 48, busy = false, hover = false;
   function rotate(dir){
     if (busy || track.children.length <= 5) return;
     busy = true;
