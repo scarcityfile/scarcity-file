@@ -1,0 +1,35 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "The Scarcity File",
+    "identifier": "scarcityfile.com",
+    "documentationUrl": "https://scarcityfile.com",
+    "logoUrl": "https://scarcityfile.com/assets/avatar.png"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:scarcityfile.com:mcp:scarcity-file",
+      "displayName": "The Scarcity File",
+      "description": "Scarce-asset equity research for agents, paid per call in USDC on Base via x402. Tools: list_coverage (free), get_facts and get_tenure ($0.005), get_verdict ($0.01), screen ($0.02), get_dossier and get_index ($0.05), get_bundle ($0.10). Verified facts, tenure clocks, verdicts and full dossiers on 12 covered tickers. No account or API key needed.",
+      "type": "application/mcp-server-card+json",
+      "url": "https://scarcity-file-x402.matthew94714.workers.dev/mcp/server-card",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-28T19:19:11Z",
+      "tags": ["finance", "investing", "equity-research", "x402", "payments", "mcp"]
+    },
+    {
+      "identifier": "urn:air:scarcityfile.com:x402:api",
+      "displayName": "The Scarcity File x402 API",
+      "description": "The same research sold over plain HTTP at the same prices: 51 paid routes across 12 tickers (facts and tenure $0.005, verdicts $0.01, screen $0.02, dossiers and the full index $0.05, the twelve-dossier bundle $0.10), paid in USDC on Base via x402. Machine-readable discovery index at https://scarcity-file-x402.matthew94714.workers.dev/.well-known/x402.json.",
+      "type": "application/vnd.oai.openapi+json",
+      "url": "https://scarcity-file-x402.matthew94714.workers.dev/openapi.json",
+      "updatedAt": "2026-12-28T19:19:11Z",
+      "tags": ["finance", "investing", "equity-research", "x402", "payments", "api"]
+    }
+  ]
+}
+
+
+
+
+
